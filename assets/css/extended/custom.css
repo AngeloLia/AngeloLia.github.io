@@ -551,6 +551,8 @@ body {
 }
 
 .home-hero h1::after {
+  background: rgba(247, 242, 232, 0.94);
+  color: rgb(35, 32, 28);
   box-shadow: 0 1px 12px rgba(20, 14, 8, 0.5);
 }
 
