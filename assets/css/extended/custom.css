@@ -499,3 +499,43 @@ a {
   object-fit: cover;
   object-position: center;
 }
+
+/* 首页卷首画：宽幅装裱，题款在右下 */
+.home-painting {
+  width: min(1080px, 92vw);
+  margin: 0 0 40px calc(50% - min(540px, 46vw));
+  padding: 12px 12px 8px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  box-shadow: 0 1px 2px rgba(60, 50, 35, 0.06),
+    0 16px 36px -20px rgba(60, 50, 35, 0.4);
+}
+
+.home-painting img {
+  display: block;
+  width: 100%;
+  height: clamp(220px, 38vw, 400px);
+  object-fit: cover;
+  object-position: center 40%;
+  border-radius: 1px;
+}
+
+.home-painting figcaption {
+  padding-top: 9px;
+  text-align: right;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--secondary, #8a7f6d);
+}
+
+.dark .home-painting img {
+  filter: brightness(0.92);
+}
+
+@media (max-width: 640px) {
+  .home-painting {
+    padding: 8px 8px 6px;
+    margin-bottom: 32px;
+  }
+}
