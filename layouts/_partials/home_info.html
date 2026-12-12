@@ -1,18 +1,19 @@
 {{- with site.Params.homeInfoParams }}
-<article class="first-entry home-info">
-    <figure class="home-painting">
-        <img src="/images/hopper-early-sunday-morning.jpg" alt="Edward Hopper《Early Sunday Morning》" fetchpriority="high">
-        <figcaption>Edward Hopper · Early Sunday Morning · 1930</figcaption>
-    </figure>
-    <header class="entry-header">
-        <h1>{{ .Title | markdownify }}</h1>
-    </header>
-    <div class="entry-content md-content">
-        {{ $opts := dict "display" "block" }}
-        {{ .Content | $.Page.RenderString $opts }}
+<article class="first-entry home-info home-hero">
+    <img class="home-hero-img" src="/images/hopper-house-by-the-railroad.jpg" alt="Edward Hopper《House by the Railroad》" fetchpriority="high">
+    <div class="home-hero-shade"></div>
+    <div class="home-hero-copy">
+        <header class="entry-header">
+            <h1>{{ .Title | markdownify }}</h1>
+        </header>
+        <div class="entry-content md-content">
+            {{ $opts := dict "display" "block" }}
+            {{ .Content | $.Page.RenderString $opts }}
+        </div>
+        <footer class="entry-footer">
+            {{ partial "social_icons.html" (dict "align" site.Params.homeInfoParams.AlignSocialIconsTo) }}
+        </footer>
     </div>
-    <footer class="entry-footer">
-        {{ partial "social_icons.html" (dict "align" site.Params.homeInfoParams.AlignSocialIconsTo) }}
-    </footer>
+    <p class="home-hero-credit">Edward Hopper · House by the Railroad · 1925</p>
 </article>
 {{- end -}}
